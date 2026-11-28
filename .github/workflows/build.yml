@@ -1,0 +1,251 @@
+name: Build
+
+on:
+  push:
+    branches: [ master, main ]
+    tags: [ '*' ]
+  pull_request:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: '25'
+  RFG_CACHE_PREFIX: rfg-linux-
+  ARTIFACT_PREFIX: Future_Block_Backport
+  MOD_ID: futureblockbackport
+
+jobs:
+  build:
+    name: Build & verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          validate-wrappers: true
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Restore RetroFuturaGradle cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            build/rfg/srg_merged_minecraft.jar
+            build/rfg/*_patched_minecraft-sources.jar*
+          key: ${{ env.RFG_CACHE_PREFIX }}miss
+          restore-keys: |
+            ${{ env.RFG_CACHE_PREFIX }}
+
+      - name: Setup workspace
+        run: ./gradlew --build-cache --stacktrace setupCIWorkspace
+
+      - name: Build
+        run: ./gradlew --build-cache --stacktrace build
+
+      - name: Prepare artifacts
+        id: artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          main=() dev=() src=()
+          for f in build/libs/*.jar; do
+            case "$f" in
+              *-dev.jar)     dev+=("$f") ;;
+              *-sources.jar) src+=("$f") ;;
+              *)             main+=("$f") ;;
+            esac
+          done
+
+          for pair in "main:${#main[@]}" "dev:${#dev[@]}" "source:${#src[@]}"; do
+            if [[ "${pair#*:}" -ne 1 ]]; then
+              echo "::error::the number of ${pair%%:*} jar in build/libs is ${pair#*:}, which should be 1"
+              ls -l build/libs/ || true
+              exit 1
+            fi
+          done
+
+          MOD_VERSION="$(basename "${main[0]}" .jar)"
+          MOD_VERSION="${MOD_VERSION#${MOD_ID}-}"
+
+          BRANCH="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+          BRANCH="${BRANCH//\//-}"
+          SHA="${GITHUB_SHA:0:7}"
+
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            BRANCH="release"
+            TAG_VERSION="${GITHUB_REF_NAME#v}"
+            if [[ "$TAG_VERSION" != "$MOD_VERSION" ]]; then
+              echo "::error::tag '${GITHUB_REF_NAME}' does not match the version derived from git '${MOD_VERSION}'"
+              exit 1
+            fi
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+          rm -rf dist && mkdir -p dist
+          cp "${main[0]}" dist/
+          cp "${dev[0]}"  dist/
+          cp "${src[0]}"  dist/
+
+          BASE="${ARTIFACT_PREFIX}-${MOD_VERSION}-${BRANCH}-${SHA}"
+
+          echo "base=${BASE}" >> "$GITHUB_OUTPUT"
+          echo "version=${MOD_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "jar=dist/$(basename "${main[0]}")" >> "$GITHUB_OUTPUT"
+          ls -lh dist/
+
+      - name: Compute RetroFuturaGradle cache key
+        id: rfg-key
+        shell: bash
+        run: |
+          if compgen -G "build/rfg/*.inputs.sha256" > /dev/null; then
+            digest=$(cat build/rfg/*.inputs.sha256 | sha256sum | cut -c1-32)
+            echo "key=${RFG_CACHE_PREFIX}${digest}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save RetroFuturaGradle cache
+        if: steps.rfg-key.outputs.key != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            build/rfg/srg_merged_minecraft.jar
+            build/rfg/*_patched_minecraft-sources.jar*
+          key: ${{ steps.rfg-key.outputs.key }}
+
+      - name: Verify jar contents
+        shell: bash
+        env:
+          JAR: ${{ steps.artifacts.outputs.jar }}
+          EXPECTED_VERSION: ${{ steps.artifacts.outputs.version }}
+          MOD_ID: ${{ env.MOD_ID }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! -f "$JAR" ]]; then
+            echo "::error::cannot find product $JAR"
+            exit 1
+          fi
+          echo "product: $JAR ($(du -h "$JAR" | cut -f1))"
+
+          python3 - <<'PY'
+          import json, os, sys, zipfile
+
+          jar_path = os.environ["JAR"]
+          mod_id = os.environ["MOD_ID"]
+          expected_version = os.environ["EXPECTED_VERSION"]
+
+          families = [
+              "moon_rock",
+              "moon_soil",
+              "basalt",
+              "venus_surface_block",
+              "venus_subsurface_block",
+              "mars_cobblestone",
+              "mars_stone",
+              "mars_surface_rock",
+              "mercury_core",
+          ]
+
+          required_classes = [
+              f"com/{mod_id}/FutureBlockBackport.class",
+              f"com/{mod_id}/ModBlocks.class",
+              f"com/{mod_id}/Carving.class",
+              f"com/{mod_id}/Anchors.class",
+              f"com/{mod_id}/BasaltCarving.class",
+              f"com/{mod_id}/LegacyMapping.class",
+          ]
+
+          with zipfile.ZipFile(jar_path) as z:
+              names = z.namelist()
+
+              errors = []
+
+              if "mcmod.info" not in names:
+                  errors.append("mcmod.info is missing")
+                  info = {}
+              else:
+                  info = json.loads(z.read("mcmod.info").decode("utf-8"))[0]
+
+              if info:
+                  if info.get("modid") != mod_id:
+                      errors.append(f"mcmod.info modid is {info.get('modid')!r}, expected {mod_id!r}")
+                  if info.get("version") != expected_version:
+                      errors.append(
+                          f"mcmod.info version is {info.get('version')!r}, expected {expected_version!r}"
+                      )
+
+              for cls in required_classes:
+                  if cls not in names:
+                      errors.append(f"class is missing: {cls}")
+
+              lang_dir = f"assets/{mod_id}/lang/"
+              for lang in ("en_US.lang", "zh_CN.lang"):
+                  if lang_dir + lang not in names:
+                      errors.append(f"lang file is missing: {lang_dir}{lang}")
+
+              tex_root = f"assets/{mod_id}/textures/blocks/"
+              for family in families:
+                  count = sum(
+                      1
+                      for n in names
+                      if n.startswith(tex_root + family + "/") and n.endswith(".png")
+                  )
+                  if count == 0:
+                      errors.append(f"no texture under {tex_root}{family}/")
+                  else:
+                      print(f"  - {family}: {count} textures")
+
+              legacy = [n for n in names if "/chiselbackport/" in n]
+              if legacy:
+                  errors.append(f"legacy namespace assets found: {legacy[:3]}")
+
+              if errors:
+                  for e in errors:
+                      print(f"::error::{e}")
+                  sys.exit(1)
+
+              total = sum(1 for n in names if n.startswith(tex_root) and n.endswith(".png"))
+              print(f"OK: {info.get('name')} {info.get('version')}, {total} textures, {len(names)} entries")
+          PY
+
+      - name: Upload mod jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifacts.outputs.base }}
+          path: dist/*.jar
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload jars to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: dist/*.jar
+          fail_on_unmatched_files: true
