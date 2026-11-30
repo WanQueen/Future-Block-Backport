@@ -5,6 +5,7 @@ import java.util.List;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.item.Item;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -44,6 +45,24 @@ public final class ModBlocks {
         new Variant(2, "mercury_stone_bricks"), new Variant(3, "cracked_mercury_stone_bricks"),
         new Variant(4, "chiseled_mercury_stone"), new Variant(5, "polished_mercury_stone") };
 
+    private static final Variant[] WAXSTONE = { new Variant(0, "waxstone_bricks"), new Variant(1, "cobbled_waxstone"),
+        new Variant(2, "chiseled_waxstone_side", "chiseled_waxstone_top"), new Variant(3, "polished_waxstone") };
+
+    private static final Variant[] REFRACTORY_WAXSTONE = { new Variant(0, "refractory_waxstone_bricks"),
+        new Variant(1, "cobbled_refractory_waxstone"),
+        new Variant(2, "chiseled_refractory_waxstone_side", "chiseled_refractory_waxstone_top"),
+        new Variant(3, "polished_refractory_waxstone") };
+
+    private static final Variant[] HONEYSTONE = { new Variant(0, "honeystone_bricks"),
+        new Variant(1, "cobbled_honeystone"), new Variant(2, "chiseled_honeystone_side", "chiseled_honeystone_top"),
+        new Variant(3, "polished_honeystone") };
+
+    private static final Variant[] ASH_BRICKS = { new Variant(0, "chiseled_ash_bricks") };
+
+    private static final Variant[] WAX_BRICKS = { new Variant(0, "chiseled_wax_bricks") };
+
+    private static final Variant[] REFRACTORY_WAX_BRICKS = { new Variant(0, "chiseled_refractory_wax_bricks") };
+
     private static final String GALACTICRAFT = "GalacticraftCore";
     private static final String[] GC_MOON_NAMES = { "moonBlock", "tile.moonBlock" };
     private static final String[] GC_MOON_CLASSES = { "BlockBasicMoon" };
@@ -70,6 +89,25 @@ public final class ModBlocks {
     public static BlockVariants marsSurface;
     public static BlockVariants marsStone;
     public static BlockVariants mercuryCore;
+
+    public static BlockSimple waxstone;
+    public static BlockSimple refractoryWaxstone;
+    public static BlockSimple honeystone;
+    public static BlockSimple ashBlock;
+    public static BlockSimple ashBricks;
+    public static BlockSimple waxBricks;
+    public static BlockSimple refractoryWaxBricks;
+
+    public static BlockVariants waxstoneVariants;
+    public static BlockVariants refractoryWaxstoneVariants;
+    public static BlockVariants honeystoneVariants;
+    public static BlockVariants ashBricksVariants;
+    public static BlockVariants waxBricksVariants;
+    public static BlockVariants refractoryWaxBricksVariants;
+
+    public static Item ashBrick;
+    public static Item waxBrick;
+    public static Item refractoryWaxBrick;
 
     public static BlockPillarVariants moonRockPillar;
     public static BlockPillarVariants moonStonePillar;
@@ -182,6 +220,102 @@ public final class ModBlocks {
             2,
             Block.soundTypeStone);
         register(mercuryCore, "mercury_core_variants", "mercuryCoreVariants");
+
+        waxstone = base("wax_stone", "waxstone", Block.soundTypeCloth);
+        register(waxstone, "waxstone", "waxstone");
+
+        waxstoneVariants = variants(
+            "waxstoneVariants",
+            "wax_stone",
+            WAXSTONE,
+            Material.rock,
+            1.5F,
+            10.0F,
+            0,
+            Block.soundTypeCloth);
+        register(waxstoneVariants, "waxstone_variants", "waxstoneVariants");
+
+        refractoryWaxstone = base("refractory_wax_stone", "refractory_waxstone", Block.soundTypeCloth);
+        register(refractoryWaxstone, "refractory_waxstone", "refractoryWaxstone");
+
+        refractoryWaxstoneVariants = variants(
+            "refractoryWaxstoneVariants",
+            "refractory_wax_stone",
+            REFRACTORY_WAXSTONE,
+            Material.rock,
+            1.5F,
+            10.0F,
+            0,
+            Block.soundTypeCloth);
+        register(refractoryWaxstoneVariants, "refractory_waxstone_variants", "refractoryWaxstoneVariants");
+
+        honeystone = base("honey_stone", "honeystone", Block.soundTypeCloth);
+        register(honeystone, "honeystone", "honeystone");
+
+        honeystoneVariants = variants(
+            "honeystoneVariants",
+            "honey_stone",
+            HONEYSTONE,
+            Material.rock,
+            1.5F,
+            10.0F,
+            0,
+            Block.soundTypeCloth);
+        register(honeystoneVariants, "honeystone_variants", "honeystoneVariants");
+
+        ashBlock = new BlockSimple("ash", "ash", Material.rock, 1.5F, 10.0F, 0, Block.soundTypeSand);
+        register(ashBlock, "ash_block", "ashBlock");
+
+        ashBricks = base("ash", "ash_bricks", Block.soundTypeStone);
+        register(ashBricks, "ash_bricks", "ashBricks");
+
+        ashBricksVariants = variants(
+            "ashBricksVariants",
+            "ash",
+            ASH_BRICKS,
+            Material.rock,
+            1.5F,
+            10.0F,
+            0,
+            Block.soundTypeStone);
+        register(ashBricksVariants, "ash_bricks_variants", "ashBricksVariants");
+
+        waxBricks = base("wax", "wax_bricks", Block.soundTypeGravel);
+        register(waxBricks, "wax_bricks", "waxBricks");
+
+        waxBricksVariants = variants(
+            "waxBricksVariants",
+            "wax",
+            WAX_BRICKS,
+            Material.rock,
+            1.5F,
+            10.0F,
+            0,
+            Block.soundTypeGravel);
+        register(waxBricksVariants, "wax_bricks_variants", "waxBricksVariants");
+
+        refractoryWaxBricks = base("refractory_wax", "refractory_wax_bricks", Block.soundTypeGravel);
+        register(refractoryWaxBricks, "refractory_wax_bricks", "refractoryWaxBricks");
+
+        refractoryWaxBricksVariants = variants(
+            "refractoryWaxBricksVariants",
+            "refractory_wax",
+            REFRACTORY_WAX_BRICKS,
+            Material.rock,
+            1.5F,
+            10.0F,
+            0,
+            Block.soundTypeGravel);
+        register(refractoryWaxBricksVariants, "refractory_wax_bricks_variants", "refractoryWaxBricksVariants");
+
+        ashBrick = new ItemSimple("ashBrick", "brick_ash");
+        GameRegistry.registerItem(ashBrick, "ash_brick");
+
+        waxBrick = new ItemSimple("waxBrick", "brick_wax");
+        GameRegistry.registerItem(waxBrick, "wax_brick");
+
+        refractoryWaxBrick = new ItemSimple("refractoryWaxBrick", "brick_refractory_wax");
+        GameRegistry.registerItem(refractoryWaxBrick, "refractory_wax_brick");
 
         moonRockPillar = pillar(
             "moonRockPillar",
@@ -308,6 +442,28 @@ public final class ModBlocks {
                 Anchors.fixed(GALAXYSPACE, GS_MERCURY_NAMES, GS_MERCURY_HINTS, GS_MERCURY_CLASSES, 2),
                 null,
                 mercuryStonePillar));
+
+        FAMILIES.add(new Family("waxstone", waxstoneVariants, Anchors.of(waxstone, 0), "dig.cloth"));
+
+        FAMILIES.add(
+            new Family(
+                "refractoryWaxstone",
+                refractoryWaxstoneVariants,
+                Anchors.of(refractoryWaxstone, 0),
+                "dig.cloth"));
+
+        FAMILIES.add(new Family("honeystone", honeystoneVariants, Anchors.of(honeystone, 0), "dig.cloth"));
+
+        FAMILIES.add(new Family("ashBricks", ashBricksVariants, Anchors.of(ashBricks, 0), "dig.stone"));
+
+        FAMILIES.add(new Family("waxBricks", waxBricksVariants, Anchors.of(waxBricks, 0), "dig.gravel"));
+
+        FAMILIES.add(
+            new Family(
+                "refractoryWaxBricks",
+                refractoryWaxBricksVariants,
+                Anchors.of(refractoryWaxBricks, 0),
+                "dig.gravel"));
     }
 
     private static BlockVariants variants(String blockName, String dir, Variant[] variants, Material material,
@@ -341,6 +497,15 @@ public final class ModBlocks {
     private static BlockPillarVariants pillar(String blockName, String dir, String side, String end, float hardness,
         float resistance, int harvestLevel) {
         return new BlockPillarVariants(blockName, dir, side, end, hardness, resistance, harvestLevel);
+    }
+
+    private static BlockSimple base(String dir, String texture, Block.SoundType sound) {
+        return new BlockSimple(dir, texture, Material.rock, 1.5F, 10.0F, 0, sound);
+    }
+
+    private static void register(BlockSimple block, String name, String unlocalized) {
+        GameRegistry.registerBlock(block, name);
+        block.setBlockName(unlocalized);
     }
 
     private static void register(BlockVariants block, String name, String unlocalized) {

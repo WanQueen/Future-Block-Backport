@@ -27,17 +27,23 @@ public final class Anchors {
         private final String[] keyHints;
         private final String[] classHints;
         private final int meta;
+        private final Block direct;
 
         Spec(String modid, String[] names, String[] keyHints, String[] classHints, int meta) {
+            this(modid, names, keyHints, classHints, meta, null);
+        }
+
+        Spec(String modid, String[] names, String[] keyHints, String[] classHints, int meta, Block direct) {
             this.modid = modid;
             this.names = names;
             this.keyHints = keyHints;
             this.classHints = classHints;
             this.meta = meta;
+            this.direct = direct;
         }
 
         Base resolve() {
-            Block block = find(modid, names, keyHints, classHints);
+            Block block = direct == null ? find(modid, names, keyHints, classHints) : direct;
             if (block == null) {
                 return null;
             }
@@ -53,6 +59,10 @@ public final class Anchors {
 
     static Spec fixed(String modid, String[] names, String[] keyHints, String[] classHints, int meta) {
         return new Spec(modid, names, keyHints, classHints, meta);
+    }
+
+    static Spec of(Block block, int meta) {
+        return new Spec(null, null, null, null, meta, block);
     }
 
     private static Block find(String modid, String[] names, String[] keyHints, String[] classHints) {

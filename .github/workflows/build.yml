@@ -168,6 +168,18 @@ jobs:
               "mars_stone",
               "mars_surface_rock",
               "mercury_core",
+              "wax_stone",
+              "refractory_wax_stone",
+              "honey_stone",
+              "ash",
+              "wax",
+              "refractory_wax",
+          ]
+
+          items = [
+              "brick_ash",
+              "brick_wax",
+              "brick_refractory_wax",
           ]
 
           required_classes = [
@@ -223,13 +235,18 @@ jobs:
               if legacy:
                   errors.append(f"legacy namespace assets found: {legacy[:3]}")
 
+              item_root = f"assets/{mod_id}/textures/items/"
+              for item in items:
+                  if item_root + item + ".png" not in names:
+                      errors.append(f"item texture is missing: {item_root}{item}.png")
+
               if errors:
                   for e in errors:
                       print(f"::error::{e}")
                   sys.exit(1)
 
               total = sum(1 for n in names if n.startswith(tex_root) and n.endswith(".png"))
-              print(f"OK: {info.get('name')} {info.get('version')}, {total} textures, {len(names)} entries")
+              print(f"OK: {info.get('name')} {info.get('version')}, {total} block textures, {len(names)} entries")
           PY
 
       - name: Upload mod jars

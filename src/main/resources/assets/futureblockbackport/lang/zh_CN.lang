@@ -117,3 +117,54 @@ futureblockbackport.mercury_core.cracked_mercury_stone_bricks.desc=风化开裂�
 futureblockbackport.mercury_core.chiseled_mercury_stone.desc=带有雕饰边框的紫红水星石头（来自Stellaris）
 futureblockbackport.mercury_core.polished_mercury_stone.desc=打磨光滑的紫红水星石头（来自Stellaris）
 futureblockbackport.mercury_core.mercury_stone_pillar_side.desc=雕成柱状的紫红水星石头（来自Stellaris）
+
+tile.waxstone.name=蜂蜡石
+tile.waxstoneVariants.0.name=蜂蜡石砖
+tile.waxstoneVariants.1.name=蜂蜡圆石
+tile.waxstoneVariants.2.name=雕刻蜂蜡石
+tile.waxstoneVariants.3.name=磨制蜂蜡石
+
+tile.refractoryWaxstone.name=耐火蜂蜡石
+tile.refractoryWaxstoneVariants.0.name=耐火蜂蜡石砖
+tile.refractoryWaxstoneVariants.1.name=耐火蜂蜡圆石
+tile.refractoryWaxstoneVariants.2.name=雕刻耐火蜂蜡石
+tile.refractoryWaxstoneVariants.3.name=磨制耐火蜂蜡石
+
+tile.honeystone.name=蜂蜜石
+tile.honeystoneVariants.0.name=蜂蜜石砖
+tile.honeystoneVariants.1.name=蜂蜜圆石
+tile.honeystoneVariants.2.name=雕刻蜂蜜石
+tile.honeystoneVariants.3.name=磨制蜂蜜石
+
+tile.ashBlock.name=灰烬块
+tile.ashBricks.name=灰烬砖块
+tile.ashBricksVariants.0.name=磨制灰烬砖块
+
+tile.waxBricks.name=蜂蜡砖块
+tile.waxBricksVariants.0.name=磨制蜂蜡砖块
+
+tile.refractoryWaxBricks.name=耐火蜂蜡砖块
+tile.refractoryWaxBricksVariants.0.name=磨制耐火蜂蜡砖块
+
+item.ashBrick.name=灰烬砖
+item.waxBrick.name=蜂蜡砖
+item.refractoryWaxBrick.name=耐火蜂蜡砖
+
+futureblockbackport.wax_stone.waxstone_bricks.desc=切割整齐的蜂蜡石砖（来自Forestry CE）
+futureblockbackport.wax_stone.cobbled_waxstone.desc=碎裂成块的蜂蜡石（来自Forestry CE）
+futureblockbackport.wax_stone.chiseled_waxstone_side.desc=带有雕饰边框的蜂蜡石（来自Forestry CE）
+futureblockbackport.wax_stone.polished_waxstone.desc=打磨光滑的蜂蜡石（来自Forestry CE）
+
+futureblockbackport.refractory_wax_stone.refractory_waxstone_bricks.desc=切割整齐的耐火蜂蜡石砖（来自Forestry CE）
+futureblockbackport.refractory_wax_stone.cobbled_refractory_waxstone.desc=碎裂成块的耐火蜂蜡石（来自Forestry CE）
+futureblockbackport.refractory_wax_stone.chiseled_refractory_waxstone_side.desc=带有雕饰边框的耐火蜂蜡石（来自Forestry CE）
+futureblockbackport.refractory_wax_stone.polished_refractory_waxstone.desc=打磨光滑的耐火蜂蜡石（来自Forestry CE）
+
+futureblockbackport.honey_stone.honeystone_bricks.desc=切割整齐的蜂蜜石砖（来自Forestry CE）
+futureblockbackport.honey_stone.cobbled_honeystone.desc=碎裂成块的蜂蜜石（来自Forestry CE）
+futureblockbackport.honey_stone.chiseled_honeystone_side.desc=带有雕饰边框的蜂蜜石（来自Forestry CE）
+futureblockbackport.honey_stone.polished_honeystone.desc=打磨光滑的蜂蜜石（来自Forestry CE）
+
+futureblockbackport.ash.chiseled_ash_bricks.desc=带有雕饰边框的灰烬砖块（来自Forestry CE）
+futureblockbackport.wax.chiseled_wax_bricks.desc=带有雕饰边框的蜂蜡砖块（来自Forestry CE）
+futureblockbackport.refractory_wax.chiseled_refractory_wax_bricks.desc=带有雕饰边框的耐火蜂蜡砖块（来自Forestry CE）

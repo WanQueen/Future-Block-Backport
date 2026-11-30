@@ -117,3 +117,54 @@ futureblockbackport.mercury_core.cracked_mercury_stone_bricks.desc=Mercury stone
 futureblockbackport.mercury_core.chiseled_mercury_stone.desc=Mercury stone framed by a carved border (from Stellaris)
 futureblockbackport.mercury_core.polished_mercury_stone.desc=Mercury stone ground to a smooth finish (from Stellaris)
 futureblockbackport.mercury_core.mercury_stone_pillar_side.desc=Mercury stone carved into a pillar (from Stellaris)
+
+tile.waxstone.name=Waxstone
+tile.waxstoneVariants.0.name=Waxstone Bricks
+tile.waxstoneVariants.1.name=Cobbled Waxstone
+tile.waxstoneVariants.2.name=Chiseled Waxstone
+tile.waxstoneVariants.3.name=Polished Waxstone
+
+tile.refractoryWaxstone.name=Refractory Waxstone
+tile.refractoryWaxstoneVariants.0.name=Refractory Waxstone Bricks
+tile.refractoryWaxstoneVariants.1.name=Cobbled Refractory Waxstone
+tile.refractoryWaxstoneVariants.2.name=Chiseled Refractory Waxstone
+tile.refractoryWaxstoneVariants.3.name=Polished Refractory Waxstone
+
+tile.honeystone.name=Honeystone
+tile.honeystoneVariants.0.name=Honeystone Bricks
+tile.honeystoneVariants.1.name=Cobbled Honeystone
+tile.honeystoneVariants.2.name=Chiseled Honeystone
+tile.honeystoneVariants.3.name=Polished Honeystone
+
+tile.ashBlock.name=Ash Block
+tile.ashBricks.name=Ash Bricks
+tile.ashBricksVariants.0.name=Chiseled Ash Bricks
+
+tile.waxBricks.name=Wax Bricks
+tile.waxBricksVariants.0.name=Chiseled Wax Bricks
+
+tile.refractoryWaxBricks.name=Refractory Wax Bricks
+tile.refractoryWaxBricksVariants.0.name=Chiseled Refractory Wax Bricks
+
+item.ashBrick.name=Ash Brick
+item.waxBrick.name=Wax Brick
+item.refractoryWaxBrick.name=Refractory Wax Brick
+
+futureblockbackport.wax_stone.waxstone_bricks.desc=Waxstone cut into neat bricks (from Forestry CE)
+futureblockbackport.wax_stone.cobbled_waxstone.desc=Waxstone broken into rubble (from Forestry CE)
+futureblockbackport.wax_stone.chiseled_waxstone_side.desc=Waxstone framed by a carved border (from Forestry CE)
+futureblockbackport.wax_stone.polished_waxstone.desc=Waxstone ground to a smooth finish (from Forestry CE)
+
+futureblockbackport.refractory_wax_stone.refractory_waxstone_bricks.desc=Refractory waxstone cut into neat bricks (from Forestry CE)
+futureblockbackport.refractory_wax_stone.cobbled_refractory_waxstone.desc=Refractory waxstone broken into rubble (from Forestry CE)
+futureblockbackport.refractory_wax_stone.chiseled_refractory_waxstone_side.desc=Refractory waxstone framed by a carved border (from Forestry CE)
+futureblockbackport.refractory_wax_stone.polished_refractory_waxstone.desc=Refractory waxstone ground to a smooth finish (from Forestry CE)
+
+futureblockbackport.honey_stone.honeystone_bricks.desc=Honeystone cut into neat bricks (from Forestry CE)
+futureblockbackport.honey_stone.cobbled_honeystone.desc=Honeystone broken into rubble (from Forestry CE)
+futureblockbackport.honey_stone.chiseled_honeystone_side.desc=Honeystone framed by a carved border (from Forestry CE)
+futureblockbackport.honey_stone.polished_honeystone.desc=Honeystone ground to a smooth finish (from Forestry CE)
+
+futureblockbackport.ash.chiseled_ash_bricks.desc=Ash bricks framed by a carved border (from Forestry CE)
+futureblockbackport.wax.chiseled_wax_bricks.desc=Wax bricks framed by a carved border (from Forestry CE)
+futureblockbackport.refractory_wax.chiseled_refractory_wax_bricks.desc=Refractory wax bricks framed by a carved border (from Forestry CE)

@@ -3,10 +3,12 @@ package com.futureblockbackport;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
@@ -15,7 +17,7 @@ import cpw.mods.fml.common.event.FMLServerStartedEvent;
     modid = FutureBlockBackport.MODID,
     name = FutureBlockBackport.MODNAME,
     version = Tags.VERSION,
-    dependencies = "required-after:chisel;after:GalacticraftCore;after:GalaxySpace;after:gregtech",
+    dependencies = "required-after:chisel;after:GalacticraftCore;after:GalaxySpace;after:gregtech;after:Forestry",
     acceptedMinecraftVersions = "[1.7.10]")
 public class FutureBlockBackport {
 
@@ -36,6 +38,17 @@ public class FutureBlockBackport {
     public void init(FMLInitializationEvent event) {
         Carving.register();
         BasaltCarving.registerVisuals();
+    }
+
+    @Mod.EventHandler
+    public void postInit(FMLPostInitializationEvent event) {
+        Recipes.register();
+        if (Loader.isModLoaded(Recipes.FORESTRY)) {
+            ForestryRecipes.register();
+        }
+        if (Loader.isModLoaded(Recipes.GREGTECH)) {
+            GregTechRecipes.register();
+        }
     }
 
     @Mod.EventHandler

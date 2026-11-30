@@ -2,7 +2,7 @@
   {
     "modid": "futureblockbackport",
     "name": "Future Block Backport",
-    "description": "A chisel addon mod that backport some blocks from future version of minecraft mods.",
+    "description": "A Chisel addon mod that backports some blocks from future version of minecraft mods.",
     "version": "${modVersion}",
     "mcversion": "${minecraftVersion}",
     "url": "",
@@ -12,6 +12,6 @@
     "logoFile": "",
     "screenshots": [],
     "parent": "",
-    "dependencies": ["chisel", "GalacticraftCore", "GalaxySpace"]
+    "dependencies": ["chisel", "GalacticraftCore", "GalaxySpace", "Forestry", "gregtech"]
   }
 ]
