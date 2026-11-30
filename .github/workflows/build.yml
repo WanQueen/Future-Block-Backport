@@ -45,8 +45,11 @@ jobs:
           cache-read-only: false
           validate-wrappers: true
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
+      - name: Prepare gradlew
+        shell: bash
+        run: |
+          chmod +x ./gradlew
+          git config core.filemode false
 
       - name: Restore RetroFuturaGradle cache
         uses: actions/cache/restore@v4
@@ -60,6 +63,27 @@ jobs:
 
       - name: Setup workspace
         run: ./gradlew --build-cache --stacktrace setupCIWorkspace
+
+      - name: Verify working tree is clean
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if ! git describe --tags --exact-match > /dev/null 2>&1; then
+            echo "::error::tag ${GITHUB_REF_NAME} is not on HEAD, the derived version would get a commit distance suffix"
+            git describe --tags --long || true
+            exit 1
+          fi
+
+          STATUS="$(git status --porcelain)"
+          if [[ -n "$STATUS" ]]; then
+            echo "::error::working tree is dirty, the derived version would get a '-dirty' suffix and never match the tag"
+            echo "$STATUS"
+            exit 1
+          fi
+
+          echo "OK: tag ${GITHUB_REF_NAME} is at $(git rev-parse --short HEAD), working tree is clean"
 
       - name: Build
         run: ./gradlew --build-cache --stacktrace build
@@ -100,6 +124,11 @@ jobs:
             TAG_VERSION="${GITHUB_REF_NAME#v}"
             if [[ "$TAG_VERSION" != "$MOD_VERSION" ]]; then
               echo "::error::tag '${GITHUB_REF_NAME}' does not match the version derived from git '${MOD_VERSION}'"
+              if [[ "$MOD_VERSION" == *-dirty ]]; then
+                echo "::error::the working tree was dirty during the build, see the 'Verify working tree is clean' step"
+              elif [[ "$MOD_VERSION" == *-git+* ]]; then
+                echo "::error::the tag is not on HEAD, git based versioning appended a commit distance suffix"
+              fi
               exit 1
             fi
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
