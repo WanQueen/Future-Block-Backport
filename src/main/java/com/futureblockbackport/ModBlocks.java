@@ -21,9 +21,11 @@ public final class ModBlocks {
     private static final Variant[] BASALT = { new Variant(0, "moon_basalt_brick"),
         new Variant(1, "cracked_moon_basalt_brick") };
 
-    private static final Variant[] VENUS_SURFACE = { new Variant(0, "soft_venus_rock"), new Variant(1, "venus_sand"),
+    private static final Variant[] VENUS_SURFACE = { new Variant(0, "soft_venus_rock"),
         new Variant(2, "venus_sandstone"), new Variant(3, "venus_sandstone_bricks"),
         new Variant(4, "cracked_venus_sandstone_bricks") };
+
+    private static final Variant[] VENUS_SAND = { new Variant(0, "venus_sand") };
 
     private static final Variant[] VENUS_SUBSURFACE = { new Variant(0, "venus_dungeon_brick_block_red"),
         new Variant(1, "venus_dungeon_brick_block_yellow"), new Variant(2, "venus_stone"),
@@ -83,6 +85,7 @@ public final class ModBlocks {
     public static BlockVariants moonRock;
     public static BlockVariants basalt;
     public static BlockVariants venusSurface;
+    public static BlockVariants venusSand;
     public static BlockVariants venusSubsurface;
     public static BlockVariants moonSoil;
     public static BlockVariants marsCobblestone;
@@ -154,6 +157,18 @@ public final class ModBlocks {
             2,
             Block.soundTypeStone);
         register(venusSurface, "venus_surface_variants", "venusSurfaceVariants");
+        venusSurface.legacy(1, "venus_sand");
+
+        venusSand = shovel(
+            "venusSandVariants",
+            "venus_surface_block",
+            VENUS_SAND,
+            Material.sand,
+            0.5F,
+            0.0F,
+            0,
+            Block.soundTypeSand);
+        register(venusSand, "venus_sand", "venusSandVariants");
 
         venusSubsurface = variants(
             "venusSubsurfaceVariants",
@@ -174,7 +189,7 @@ public final class ModBlocks {
             0.6F,
             2.0F,
             0,
-            Block.soundTypeGravel);
+            Block.soundTypeSand);
         register(moonSoil, "moon_soil_variants", "moonSoilVariants");
 
         marsCobblestone = variants(
@@ -196,7 +211,7 @@ public final class ModBlocks {
             1.8F,
             8.0F,
             1,
-            Block.soundTypeStone);
+            Block.soundTypeSand);
         register(marsSurface, "mars_surface_variants", "marsSurfaceVariants");
 
         marsStone = variants(
@@ -395,7 +410,7 @@ public final class ModBlocks {
                 "venusSurface",
                 venusSurface,
                 Anchors.fixed(GALAXYSPACE, GS_VENUS_NAMES, GS_VENUS_HINTS, GS_VENUS_CLASSES, 0),
-                null));
+                null).extra(venusSand));
 
         FAMILIES.add(
             new Family(
@@ -410,7 +425,7 @@ public final class ModBlocks {
                 "moonSoil",
                 moonSoil,
                 Anchors.fixed(GALACTICRAFT, GC_MOON_NAMES, EMPTY, GC_MOON_CLASSES, 3),
-                "dig.gravel"));
+                "dig.sand"));
 
         FAMILIES.add(
             new Family(
@@ -424,7 +439,7 @@ public final class ModBlocks {
                 "marsSurface",
                 marsSurface,
                 Anchors.fixed(GALACTICRAFT, GC_MARS_NAMES, GC_MARS_HINTS, GC_MARS_CLASSES, 5),
-                null));
+                "dig.sand"));
 
         FAMILIES.add(
             new Family(

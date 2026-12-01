@@ -26,7 +26,15 @@ public final class Carving {
     private static void register(ICarvingRegistry registry, Family family) {
         family.variants.carverHelper.registerVariations(family.group);
 
-        int order = family.variants.size() + 1;
+        int order = 1;
+        for (int meta : family.variants.metas()) {
+            order = Math.max(order, meta + 2);
+        }
+        if (family.extra != null) {
+            for (int meta : family.extra.metas()) {
+                registry.addVariation(family.group, family.extra, meta, order++);
+            }
+        }
         for (BlockPillarVariants pillar : family.pillars) {
             registry.addVariation(family.group, pillar, BlockPillarVariants.AXIS_Y, order++);
         }
@@ -45,6 +53,6 @@ public final class Carving {
         FutureBlockBackport.LOG.info(
             "Registered the '{}' carving group with {} variations.",
             family.group,
-            family.variants.size() + family.pillars.length);
+            family.variants.size() + (family.extra == null ? 0 : family.extra.size()) + family.pillars.length);
     }
 }

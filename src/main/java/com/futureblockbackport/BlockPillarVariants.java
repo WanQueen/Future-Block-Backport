@@ -6,11 +6,9 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
-import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -40,7 +38,9 @@ public class BlockPillarVariants extends Block implements ICarvable {
     @SideOnly(Side.CLIENT)
     private IIcon iconSide;
     @SideOnly(Side.CLIENT)
-    private IIcon iconTop;
+    private IIcon iconSideRot;
+    @SideOnly(Side.CLIENT)
+    private IIcon iconEnd;
 
     public BlockPillarVariants(String blockName, String dir, String sideTexture, String endTexture, float hardness,
         float resistance, int harvestLevel) {
@@ -63,7 +63,8 @@ public class BlockPillarVariants extends Block implements ICarvable {
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister register) {
         iconSide = register.registerIcon(FutureBlockBackport.MODID + ":" + dir + "/" + sideTexture);
-        iconTop = register.registerIcon(FutureBlockBackport.MODID + ":" + dir + "/" + endTexture);
+        iconSideRot = register.registerIcon(FutureBlockBackport.MODID + ":" + dir + "/" + sideTexture + "_rot");
+        iconEnd = register.registerIcon(FutureBlockBackport.MODID + ":" + dir + "/" + endTexture);
     }
 
     @Override
@@ -71,15 +72,25 @@ public class BlockPillarVariants extends Block implements ICarvable {
     public IIcon getIcon(int side, int meta) {
         switch (meta & (AXIS_X | AXIS_Z)) {
             case AXIS_X:
-                return side == ForgeDirection.EAST.ordinal() || side == ForgeDirection.WEST.ordinal() ? iconTop
-                    : iconSide;
+                return isFacing(side, ForgeDirection.EAST, ForgeDirection.WEST) ? iconEnd : iconSideRot;
             case AXIS_Z:
-                return side == ForgeDirection.NORTH.ordinal() || side == ForgeDirection.SOUTH.ordinal() ? iconTop
-                    : iconSide;
+                if (isFacing(side, ForgeDirection.NORTH, ForgeDirection.SOUTH)) {
+                    return iconEnd;
+                }
+                return isFacing(side, ForgeDirection.DOWN, ForgeDirection.UP) ? iconSide : iconSideRot;
             default:
-                return side == ForgeDirection.DOWN.ordinal() || side == ForgeDirection.UP.ordinal() ? iconTop
-                    : iconSide;
+                return isFacing(side, ForgeDirection.DOWN, ForgeDirection.UP) ? iconEnd : iconSide;
         }
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side) {
+        return getIcon(side, world.getBlockMetadata(x, y, z));
+    }
+
+    private static boolean isFacing(int side, ForgeDirection first, ForgeDirection second) {
+        return side == first.ordinal() || side == second.ordinal();
     }
 
     @Override
@@ -115,26 +126,10 @@ public class BlockPillarVariants extends Block implements ICarvable {
     }
 
     @Override
-    public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
-        world.setBlockMetadataWithNotify(x, y, z, axisForPlacer(placer), 2);
-    }
-
-    private static int axisForPlacer(EntityLivingBase placer) {
-        if (placer == null) {
-            return AXIS_Y;
-        }
-        if (placer.rotationPitch > 45.0F || placer.rotationPitch < -45.0F) {
-            return AXIS_Y;
-        }
-        int facing = MathHelper.floor_double(placer.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
-        return facing == 0 || facing == 2 ? AXIS_Z : AXIS_X;
-    }
-
-    @Override
     public boolean rotateBlock(World world, int x, int y, int z, ForgeDirection axis) {
         int meta = world.getBlockMetadata(x, y, z);
         int next = meta == AXIS_Y ? AXIS_X : meta == AXIS_X ? AXIS_Z : AXIS_Y;
-        world.setBlockMetadataWithNotify(x, y, z, next, 2);
+        world.setBlockMetadataWithNotify(x, y, z, next, 3);
         return true;
     }
 

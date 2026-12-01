@@ -248,17 +248,30 @@ jobs:
                   if lang_dir + lang not in names:
                       errors.append(f"lang file is missing: {lang_dir}{lang}")
 
-              tex_root = f"assets/{mod_id}/textures/blocks/"
-              for family in families:
-                  count = sum(
-                      1
-                      for n in names
-                      if n.startswith(tex_root + family + "/") and n.endswith(".png")
-                  )
-                  if count == 0:
-                      errors.append(f"no texture under {tex_root}{family}/")
-                  else:
-                      print(f"  - {family}: {count} textures")
+          tex_root = f"assets/{mod_id}/textures/blocks/"
+          for family in families:
+              count = sum(
+                  1
+                  for n in names
+                  if n.startswith(tex_root + family + "/") and n.endswith(".png")
+              )
+              if count == 0:
+                  errors.append(f"no texture under {tex_root}{family}/")
+              else:
+                  print(f"  - {family}: {count} textures")
+
+          rotated = [
+              "moon_rock/moon_rock_pillar_side_rot",
+              "moon_rock/moon_stone_pillar_side_rot",
+              "moon_rock/moon_pillar_side_rot",
+              "venus_subsurface_block/venus_pillar_side_rot",
+              "mars_stone/mars_stone_pillar_side_rot",
+              "mars_stone/mars_pillar_side_rot",
+              "mercury_core/mercury_stone_pillar_side_rot",
+          ]
+          for path in rotated:
+              if tex_root + path + ".png" not in names:
+                  errors.append(f"rotated pillar texture is missing: {tex_root}{path}.png")
 
               legacy = [n for n in names if "/chiselbackport/" in n]
               if legacy:

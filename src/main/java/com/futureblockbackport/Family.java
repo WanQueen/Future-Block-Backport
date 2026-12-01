@@ -7,6 +7,7 @@ final class Family {
     final BlockPillarVariants[] pillars;
     final Anchors.Spec base;
     final String sound;
+    BlockVariants extra;
 
     Family(String group, BlockVariants variants, Anchors.Spec base, String sound, BlockPillarVariants... pillars) {
         this.group = group;
@@ -14,5 +15,10 @@ final class Family {
         this.base = base;
         this.sound = sound;
         this.pillars = pillars;
+    }
+
+    Family extra(BlockVariants block) {
+        this.extra = block;
+        return this;
     }
 }

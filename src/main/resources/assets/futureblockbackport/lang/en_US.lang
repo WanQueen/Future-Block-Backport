@@ -27,6 +27,8 @@ tile.venusSurfaceVariants.2.name=Venus Sandstone
 tile.venusSurfaceVariants.3.name=Venus Sandstone Brick
 tile.venusSurfaceVariants.4.name=Cracked Venus Sandstone Brick
 
+tile.venusSandVariants.0.name=Venus Sand
+
 tile.venusSubsurfaceVariants.0.name=Red Venus Dungeon Brick
 tile.venusSubsurfaceVariants.1.name=Yellow Venus Dungeon Brick
 tile.venusSubsurfaceVariants.2.name=Venus Stone

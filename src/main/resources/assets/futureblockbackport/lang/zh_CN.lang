@@ -27,6 +27,8 @@ tile.venusSurfaceVariants.2.name=金星沙石
 tile.venusSurfaceVariants.3.name=金星沙石砖
 tile.venusSurfaceVariants.4.name=碎裂金星沙石砖
 
+tile.venusSandVariants.0.name=金星沙
+
 tile.venusSubsurfaceVariants.0.name=红色金星地牢砖
 tile.venusSubsurfaceVariants.1.name=黄色金星地牢砖
 tile.venusSubsurfaceVariants.2.name=金星石头
